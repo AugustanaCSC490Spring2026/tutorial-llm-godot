@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://rrnbe0ov7vvy"]
+
+[ext_resource type="Script" uid="uid://b7ggre1tmktwh" path="res://scripts/bullet.gd" id="1_qwydi"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dcxha"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwydi"]
+albedo_color = Color(0.33511612, 0.33511633, 0.33511618, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qwydi"]
+
+[node name="Bullet" type="Node3D" unique_id=1822693238]
+script = ExtResource("1_qwydi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=326197244]
+transform = Transform3D(-4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_dcxha")
+surface_material_override/0 = SubResource("StandardMaterial3D_qwydi")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2072849070]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2108663006]
+transform = Transform3D(-4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_qwydi")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

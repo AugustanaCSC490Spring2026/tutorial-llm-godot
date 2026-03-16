@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b5e7ru6worn02"]
+
+[ext_resource type="Script" uid="uid://cb155e0jwg1eo" path="res://scripts/enemy.gd" id="1_h08p8"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vufel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h08p8"]
+albedo_color = Color(0.1260885, 0.39984068, 0.26220715, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vufel"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f87vc"]
+radius = 5.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=2015964981]
+script = ExtResource("1_h08p8")
+chase_speed = 6.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1319164746]
+mesh = SubResource("CapsuleMesh_vufel")
+surface_material_override/0 = SubResource("StandardMaterial3D_h08p8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1821876083]
+shape = SubResource("CapsuleShape3D_vufel")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=2124414919]
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1648766775]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=252399893]
+shape = SubResource("SphereShape3D_f87vc")

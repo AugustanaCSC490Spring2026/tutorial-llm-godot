@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://r81s08tdk3ea"]
+
+[ext_resource type="Script" uid="uid://bi4kesx6mkbgx" path="res://scripts/Main.gd" id="1_dfdrn"]
+[ext_resource type="Script" uid="uid://dyt71snn8w6fq" path="res://scripts/player.gd" id="1_k4nbw"]
+[ext_resource type="Script" uid="uid://v5io787a68p2" path="res://scripts/gun_controller.gd" id="3_verlh"]
+[ext_resource type="PackedScene" uid="uid://d21prrvidf1dq" path="res://scene/gun.tscn" id="4_fvin7"]
+[ext_resource type="Script" uid="uid://8yash0iuv74e" path="res://scripts/camera_pivot.gd" id="5_fvin7"]
+[ext_resource type="PackedScene" uid="uid://b5e7ru6worn02" path="res://scene/enemy.tscn" id="6_arpld"]
+[ext_resource type="Script" uid="uid://daftjfoel53vb" path="res://scripts/enemy_spawner.gd" id="7_va3m4"]
+[ext_resource type="Script" uid="uid://dxr1u4q2ac55a" path="res://scripts/ui.gd" id="8_hthnk"]
+[ext_resource type="Script" uid="uid://dpd32yxf63m2l" path="res://scripts/death_screen.gd" id="9_hsqdu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dfdrn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrvfw"]
+albedo_color = Color(0.5401654, 0.5863932, 0.77419835, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jrvfw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfdrn"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_arpld"]
+vertices = PackedVector3Array(-25.354433, 2.7260082, -27.783056, -25.354433, 2.7260082, 27.716944, 25.395567, 2.7260082, 27.716944, 25.395567, 2.7260082, -27.783056)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[node name="tutorial level" type="Node3D" unique_id=83628409]
+script = ExtResource("1_dfdrn")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2059181624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+script = ExtResource("1_k4nbw")
+metadata/_edit_group_ = true
+
+[node name="body" type="MeshInstance3D" parent="Player" unique_id=1069497230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.60884905, 0)
+mesh = SubResource("CapsuleMesh_dfdrn")
+surface_material_override/0 = SubResource("StandardMaterial3D_jrvfw")
+
+[node name="eyes" type="MeshInstance3D" parent="Player/body" unique_id=260402428]
+transform = Transform3D(0.68588054, 0, 0, 0, 0.12476094, 0, 0, 0, 0.22005227, 0, 0.42858315, -0.39004612)
+mesh = SubResource("CylinderMesh_jrvfw")
+surface_material_override/0 = SubResource("StandardMaterial3D_dfdrn")
+
+[node name="Hand" type="Marker3D" parent="Player/body" unique_id=592270495]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.34330702, 0.1218698, -0.53685796)
+
+[node name="GunController" type="Node" parent="Player" unique_id=1648577267]
+script = ExtResource("3_verlh")
+StartingWeapon = ExtResource("4_fvin7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=685080130]
+transform = Transform3D(0.8660254, 0.25000003, -0.4330127, 0.5, -0.43301275, 0.75, 0, -0.8660254, -0.50000006, -63, 28, -24)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1536230784]
+navigation_mesh = SubResource("NavigationMesh_arpld")
+
+[node name="Ground" type="CSGBox3D" parent="NavigationRegion3D" unique_id=950853559]
+transform = Transform3D(25.854433, 0, 0, 0, 0.62434787, 0, 0, 0, 28.283056, 0, 1.8503561, 0)
+use_collision = true
+size = Vector3(2, 2, 2)
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1444873013 node_paths=PackedStringArray("player")]
+script = ExtResource("5_fvin7")
+player = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1871613785]
+transform = Transform3D(-2.1855692e-08, -0.86602545, 0.49999997, -3.7855173e-08, 0.49999997, 0.86602545, -1, 1.7763568e-15, -4.371139e-08, 6, 11, 0)
+
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=1970617414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.264, 1.95, 0)
+script = ExtResource("7_va3m4")
+enemy_scene = ExtResource("6_arpld")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1940319188]
+script = ExtResource("8_hthnk")
+
+[node name="KillCountLabel" type="Label" parent="CanvasLayer" unique_id=1823011798]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 82.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 24
+text = "Kill: 0"
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=2123539144]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 220.0
+offset_bottom = 77.0
+value = 100.0
+
+[node name="UIRoot" type="Control" parent="CanvasLayer" unique_id=121915895]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer/UIRoot" unique_id=152279245]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_hsqdu")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UIRoot/DeathScreen" unique_id=1529620467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="YouDiedLabel" type="Label" parent="CanvasLayer/UIRoot/DeathScreen" unique_id=197631461]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.0
+offset_top = 200.0
+offset_right = 100.0
+offset_bottom = 288.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.648332, 0, 0.14008182, 1)
+theme_override_font_sizes/font_size = 64
+text = "You Died"
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer/UIRoot/DeathScreen" unique_id=239873909]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 320.0
+offset_right = 650.0
+offset_bottom = 370.0
+text = "Continue"
+
+[node name="ExitButton" type="Button" parent="CanvasLayer/UIRoot/DeathScreen" unique_id=1371387864]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 390.0
+offset_right = 650.0
+offset_bottom = 440.0
+text = "Exit"

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://r81s08tdk3ea"]
+
+[ext_resource type="Script" uid="uid://bi4kesx6mkbgx" path="res://scripts/Main.gd" id="1_dfdrn"]
+[ext_resource type="Script" uid="uid://dyt71snn8w6fq" path="res://scripts/player.gd" id="1_k4nbw"]
+[ext_resource type="Script" uid="uid://v5io787a68p2" path="res://scripts/gun_controller.gd" id="3_verlh"]
+[ext_resource type="PackedScene" uid="uid://d21prrvidf1dq" path="res://scene/gun.tscn" id="4_fvin7"]
+[ext_resource type="Script" uid="uid://dtdd5l22dof0o" path="res://scripts/camera_3d.gd" id="5_fvin7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dfdrn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrvfw"]
+albedo_color = Color(0.5401654, 0.5863932, 0.77419835, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jrvfw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfdrn"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="tutorial level" type="Node3D" unique_id=83628409]
+script = ExtResource("1_dfdrn")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2059181624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+script = ExtResource("1_k4nbw")
+metadata/_edit_group_ = true
+
+[node name="body" type="MeshInstance3D" parent="Player" unique_id=1069497230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.60884905, 0)
+mesh = SubResource("CapsuleMesh_dfdrn")
+surface_material_override/0 = SubResource("StandardMaterial3D_jrvfw")
+
+[node name="eyes" type="MeshInstance3D" parent="Player/body" unique_id=260402428]
+transform = Transform3D(0.68588054, 0, 0, 0, 0.12476094, 0, 0, 0, 0.22005227, 0, 0.42858315, -0.39004612)
+mesh = SubResource("CylinderMesh_jrvfw")
+surface_material_override/0 = SubResource("StandardMaterial3D_dfdrn")
+
+[node name="Hand" type="Marker3D" parent="Player/body" unique_id=592270495]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.34330702, 0.1218698, -0.53685796)
+
+[node name="GunController" type="Node" parent="Player" unique_id=1648577267]
+script = ExtResource("3_verlh")
+StartingWeapon = ExtResource("4_fvin7")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1871613785]
+transform = Transform3D(-2.1855692e-08, -0.86602545, 0.49999997, -3.7855173e-08, 0.49999997, 0.86602545, -1, 1.7763568e-15, -4.371139e-08, 9.348929, 11.19799, 0)
+script = ExtResource("5_fvin7")
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=950853559]
+transform = Transform3D(25.854433, 0, 0, 0, 0.62434787, 0, 0, 0, 28.283056, 0, 1.8503561, 0)
+use_collision = true
+size = Vector3(2, 2, 2)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=685080130]
+transform = Transform3D(0.8660254, 0.25000003, -0.4330127, 0.5, -0.43301275, 0.75, 0, -0.8660254, -0.50000006, -63, 28, -24)
+shadow_enabled = true

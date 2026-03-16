@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://d21prrvidf1dq"]
+
+[ext_resource type="Script" uid="uid://c1gf1myva8oi1" path="res://scripts/gun.gd" id="1_h5mb1"]
+[ext_resource type="PackedScene" uid="uid://rrnbe0ov7vvy" path="res://scene/bullet.tscn" id="2_2ovx3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6erxp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h8bng"]
+albedo_color = Color(0.35606432, 0.35606432, 0.35606432, 1)
+
+[node name="gun" type="Node3D" unique_id=1764590879]
+script = ExtResource("1_h5mb1")
+Bullet = ExtResource("2_2ovx3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=51554379]
+transform = Transform3D(0.96142083, 0, 0, 0, 0.2169839, 0, 0, 0, 0.28146437, 0, 0, 0)
+mesh = SubResource("BoxMesh_6erxp")
+surface_material_override/0 = SubResource("StandardMaterial3D_h8bng")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=849996311]
+transform = Transform3D(0.15061408, -0.11641167, 0, 0.25053516, 0.069983155, 0, 0, 0, 0.2814644, -0.45740306, -0.12176591, 0)
+mesh = SubResource("BoxMesh_6erxp")
+surface_material_override/0 = SubResource("StandardMaterial3D_h8bng")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1488289697]
+transform = Transform3D(-0.12930493, -0.08454956, 0, 0.17645298, -0.061958008, 0, 0, 0, 0.2814644, 0.25133747, -0.12176591, 0)
+mesh = SubResource("BoxMesh_6erxp")
+surface_material_override/0 = SubResource("StandardMaterial3D_h8bng")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1485544346]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.53884333, 0.054084897, 0.104804635)
+
+[node name="Timer" type="Timer" parent="." unique_id=464092023]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
